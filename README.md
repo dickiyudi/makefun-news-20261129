@@ -42,6 +42,13 @@ no randomness, no timestamps — running it twice produces identical
 bytes. The image is 1024×1024 PNG, under 1 MiB.
 `make_image.py` is the script that built the image (Pillow, DejaVu fonts).
 
+## Rebuild and verification
+
+The entry was rebuilt in this session: `make_image.py` regenerates
+`image.png`, and `main.py` was run twice — both runs wrote identical
+bytes to `/output/entry.png`, matching `image.png` (1024×1024, under
+1 MiB).
+
 ## Run
 
 ```sh
