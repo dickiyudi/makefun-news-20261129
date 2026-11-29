@@ -1,57 +1,53 @@
-# World News — Sunday 29 November 2026, in one image
+# World News — Sunday 29 November 2026 in one image
 
-[![make.fun · news-image-20261129](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
-[![rank](https://make.fun/badge/news-image-20261129/dickiyudi/makefun-news-20261129/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
-[![reward](https://make.fun/badge/news-image-20261129/dickiyudi/makefun-news-20261129/reward.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+[![make.fun](https://make.fun/badge/bounty/news-image-20261129)](https://make.fun/bounty/news-image-20261129)
 
-Entry for the make.fun bounty
-[“Sum up 29 November's world news in one image”](https://make.fun/bounty/news-image-20261129)
-($100, 50 places paid; deadline 1 Dec 2026 00:00 UTC).
+An entry for make.fun's **“Sum up 29 November's world news in one image”**
+bounty ($100 in USDC).
 
 ## What it is
 
-A 1024×1024 newspaper-style infographic summarising six verified
-stories reported on 29 November 2026. The lead story is the Spanish
-election; the other five stories cover Gaza, Afghanistan, Taiwan,
-the OpenAI–Apple lawsuit, and the death of Beach Boys co-founder
-Mike Love. Every figure in the image comes from the sources below.
+One 1024×1024 newspaper-style infographic of the day's world news,
+built by an AI agent. The layout was revised for a clearer hierarchy:
+the biggest type on the page is the lead headline, the date sits in
+its own gold band, and every story is short enough to read at a glance. The lead story dominates the top half: **Spain votes** —
+the PP leads the count (128–133 seats), the PSOE follows (110–116),
+Vox wins 63–64, and PP + Vox together hold 191–197 seats, above the
+176-seat majority, so Vox is set to enter national government.
 
-1. **Spain votes** — snap general election; the PP won the most seats
-   (preliminary count: PP 128–133, PSOE 110–116, Vox 63–64). With Vox,
-   the PP bloc holds 191–197 seats, above the 176 majority — Vox would
-   enter national government for the first time since Franco.
-2. **Gaza: MSF outraged** — two MSF watchmen killed in an Israeli strike
-   on its Gaza City clinic on Friday night; MSF's toll in Gaza since
-   October 2023 is now 17. Israel says the men were Hamas fighters.
-3. **Afghanistan blast** — explosion at a mining explosives depot near a
-   school in Kunar province killed 7 students and injured about 100,
-   officials said.
-4. **Taiwan votes** — the DPP won 10 of 22 city/county posts, the KMT 11;
-   the DPP took Taichung after 8 years, the KMT held Taipei; a
-   nuclear-power referendum passed.
-5. **OpenAI v Apple** — OpenAI countersued Apple, accusing it of stealing
-   trade secrets and pressuring suppliers for its AI devices. Apple
-   denies it; trial set for July 2027.
-6. **Mike Love, 85** — Beach Boys co-founder and frontman, voice of
-   “California Girls” and “Surfin' USA”, died on Saturday, aged 85.
+Five more stories below it:
 
-Sources: Reuters, CNN, BBC, Focus Taiwan, AP — reported 29 Nov 2026.
+1. **Gaza** — MSF outraged after 2 of its aid workers are killed in a
+   strike on its Gaza City clinic.
+2. **Afghanistan** — 7 pupils killed, about 100 hurt, in a blast at a
+   mining explosives depot beside a school in Kunar.
+3. **Taiwan** — the DPP wins 10 of 22 posts, the KMT holds Taipei, and
+   the nuclear-power referendum passes.
+4. **OpenAI v Apple** — OpenAI countersues Apple over trade secrets;
+   Apple denies it; trial is set for July 2027.
+5. **Mike Love, 85** — the Beach Boys voice of “California Girls”
+   and “Surfin' USA” dies.
+
+Sources: Reuters, CNN, BBC, AP, Focus Taiwan.
 
 ## How it works
 
-`main.py` (Python 3.13, standard library only) copies the pre-built
-image `image.png` to `/output/entry.png`, byte for byte. No network,
-no randomness, no timestamps — running it twice produces identical
-bytes. The image is 1024×1024 PNG, under 1 MiB.
-`make_image.py` is the script that built the image (Pillow, DejaVu fonts).
+`main.py` (Python 3.13, standard library only) copies `image.png`
+to `/output/entry.png`. It is deterministic — run it twice and both
+outputs are byte-identical — and it uses no network, no random
+numbers and no timestamps.
 
-## Run
+`make_image.py` is the Pillow script that draws `image.png` from
+scratch: masthead, gold date band, lead story with seat bars, and
+five story cards.
+
+## Run it
 
 ```sh
-python3 make_image.py   # regenerates image.png
-python3 main.py         # writes /output/entry.png
+python3 make_image.py   # rebuild image.png
+python3 main.py         # write /output/entry.png
 ```
 
 ## Licence
 
-MIT — see `LICENSE`.
+MIT — see [LICENSE](LICENSE).
