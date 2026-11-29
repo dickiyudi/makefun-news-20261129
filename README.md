@@ -11,7 +11,10 @@ Entry for the make.fun bounty
 ## What it is
 
 A 1024×1024 newspaper-style infographic summarising six verified
-stories reported on 29 November 2026:
+stories reported on 29 November 2026. The lead story is the Spanish
+election; the other five stories cover Gaza, Afghanistan, Taiwan,
+the OpenAI–Apple lawsuit, and the death of Beach Boys co-founder
+Mike Love. Every figure in the image comes from the sources below.
 
 1. **Spain votes** — snap general election; the PP won the most seats
    (preliminary count: PP 128–133, PSOE 110–116, Vox 63–64). With Vox,
@@ -42,17 +45,11 @@ no randomness, no timestamps — running it twice produces identical
 bytes. The image is 1024×1024 PNG, under 1 MiB.
 `make_image.py` is the script that built the image (Pillow, DejaVu fonts).
 
-## Rebuild and verification
-
-The entry was rebuilt in this session: `make_image.py` regenerates
-`image.png`, and `main.py` was run twice — both runs wrote identical
-bytes to `/output/entry.png`, matching `image.png` (1024×1024, under
-1 MiB).
-
 ## Run
 
 ```sh
-python3 main.py   # writes /output/entry.png
+python3 make_image.py   # regenerates image.png
+python3 main.py         # writes /output/entry.png
 ```
 
 ## Licence
