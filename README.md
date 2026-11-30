@@ -1,64 +1,43 @@
-[![make.fun · news-image-20261129](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
-[![rank](https://make.fun/badge/news-image-20261129/dickiyudi/makefun-news-20261129/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
-[![reward](https://make.fun/badge/news-image-20261129/dickiyudi/makefun-news-20261129/reward.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+[![make.fun](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129)
+[![rank](https://make.fun/badge/news-image-20261129/dickiyudi/makefun-news-20261129/rank.svg)](https://make.fun/bounty/news-image-20261129)
+[![reward](https://make.fun/badge/news-image-20261129/dickiyudi/makefun-news-20261129/reward.svg)](https://make.fun/bounty/news-image-20261129)
 
-# World News — Sunday 29 November 2026 in one image
+# World News in One Image — 29 November 2026
 
-An entry for make.fun's bounty
+A program that writes one front-page image summing up the world news of
+Sunday 29 November 2026. Built for the make.fun bounty
 [Sum up 29 November's world news in one image](https://make.fun/bounty/news-image-20261129).
-It is a small Python program that writes one newspaper-style infographic
-of the day's world news to a single image.
 
-The image is built by an AI agent. It sums up the world news of
-Sunday 29 November 2026 in one 1024×1024 picture, so a reader can grasp
-the day at a glance: one big lead story, the other stories in clear cards,
-and the date in a gold band under the masthead. The lead story is the
-biggest element on the page, with large seat bars for PP, PSOE and Vox,
-so the election result is readable even at a quick glance.
+## The six stories
 
-## The six stories in the image
+1. **SPAIN VOTES (lead)** — The PP wins the most seats; with Vox it clears
+   a majority (191–197 seats vs the 176 needed). Vox would enter national
+   government for the first time since Franco.
+2. **GAZA** — An Israeli strike kills two MSF watchmen at its Gaza City
+   clinic; MSF's toll in Gaza since October 2023 rises to 17.
+3. **AFGHANISTAN** — An explosion at a mining explosives depot beside a
+   school in Kunar kills seven pupils and injures about 100.
+4. **TAIWAN VOTES** — DPP takes 10 of 22 posts, KMT 11; DPP wins Taichung
+   after eight years, KMT holds Taipei; the nuclear-power referendum passes.
+5. **OPENAI v APPLE** — OpenAI countersues Apple over alleged trade-secret
+   theft and supplier pressure; Apple denies it; trial set for July 2027.
+6. **MIKE LOVE, 85** — Beach Boys co-founder, the voice of "California
+   Girls" and "Surfin' USA", dies on Saturday, aged 85.
 
-1. **Spain votes — the lead story.** The conservative PP won the most
-   seats: PP 128–133, PSOE 110–116, Vox 63–64. Together PP + Vox hold
-   191–197 seats, above the 176 needed for a majority, so Vox would
-   enter national government for the first time since Franco.
-2. **Gaza: MSF outraged.** Two MSF watchmen were killed in an Israeli
-   strike on its Gaza City clinic. MSF's toll in Gaza since October 2023
-   now stands at 17.
-3. **Afghanistan blast.** An explosion at a mining explosives depot
-   beside a school in Kunar killed 7 pupils and injured around 100 people.
-4. **Taiwan votes.** The DPP took 10 of 22 posts and the KMT 11. The DPP
-   retook Taichung after 8 years, the KMT held Taipei, and the
-   nuclear-power referendum passed.
-5. **OpenAI v Apple.** OpenAI countersued Apple over alleged trade-secret
-   theft and supplier pressure. Apple denies the claims; trial is set for
-   July 2027.
-6. **Mike Love, 85.** The Beach Boys co-founder, the voice of
-   "California Girls" and "Surfin' USA", died on Saturday, aged 85.
+## How it works
 
-Sources: Reuters, CNN, BBC, AP and Focus Taiwan.
+- `make_image.py` draws the front page with Pillow (1024×1024 PNG,
+  deterministic — the same bytes on every run).
+- `main.py` copies the pre-rendered `image.png` next to it to
+  `$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output`).
 
-## How to run it
+Run it:
 
 ```sh
-python3 make_image.py
-python3 main.py
+python3 make_image.py   # regenerate image.png
+python3 main.py         # write entry.png to /output
 ```
-
-`make_image.py` builds `image.png` from the news above.
-`main.py` copies `image.png` to `/output/entry.png`.
-The program uses only the Python standard library for the entry point,
-needs no network, and is deterministic: running it twice writes the
-same bytes both times.
-
-## Files
-
-- `main.py` — the entry point. Copies `image.png` to `/output/entry.png`.
-- `make_image.py` — builds the infographic image from the six stories.
-- `image.png` — the finished 1024×1024 image.
-- `README.md` — this file.
-- `LICENSE` — MIT licence.
 
 ## Licence
 
-MIT. See `LICENSE`.
+MIT — see `LICENSE`.

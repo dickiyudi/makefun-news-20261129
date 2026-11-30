@@ -1,34 +1,26 @@
-"""Entry program for make.fun bounty "Sum up 29 November's world news in one image".
+#!/usr/bin/env python3
+"""Entry point for the news-image-20261129 bounty (v4).
 
-Copies the pre-built image.png that sits next to this file to the
-grader's output location. Deterministic, offline, stdlib only.
-
-The source image is resolved from this file's own directory, never
-from the current working directory, so the program works no matter
-where the grader runs it from. The output directory comes from the
-MAKEFUN_OUTPUT_DIR environment variable when set, otherwise it
-defaults to /output.
+The entry image is the pre-rendered image.png sitting next to this file.
+This program copies it to the output directory as entry.png, byte for byte,
+twice in a row if asked. It resolves its own files from __file__, never
+from the working directory, and honours MAKEFUN_OUTPUT_DIR.
 """
-
 import os
 import shutil
 
-# Source image: always next to this file, independent of cwd.
-SOURCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "image.png")
-
-# Output: MAKEFUN_OUTPUT_DIR/entry.png, defaulting to /output/entry.png.
-OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-OUTPUT = os.path.join(OUTPUT_DIR, "entry.png")
+HERE = os.path.dirname(os.path.abspath(__file__))
+SOURCE = os.path.join(HERE, "image.png")
 
 
-def main() -> None:
-    """Copy the entry image to the output path, creating dirs as needed.
-
-    A plain byte-for-byte copy: running it twice writes the exact same
-    bytes both times, with no network, randomness, or timestamps involved.
-    """
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    shutil.copyfile(SOURCE, OUTPUT)
+def main():
+    if not os.path.isfile(SOURCE):
+        raise SystemExit("missing source image: %s" % SOURCE)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    dest = os.path.join(out_dir, "entry.png")
+    shutil.copyfile(SOURCE, dest)
+    print(dest)
 
 
 if __name__ == "__main__":
